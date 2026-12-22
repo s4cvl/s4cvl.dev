@@ -368,7 +368,7 @@ ul { list-style: none; margin: 0; padding: 0; }
   font-weight: 1000;
   letter-spacing: 0.015em;
   color: var(--blanc);
-  background: var(--noir);
+  background: color-mix(in srgb, var(--fond) 34%, #000); /* dalle éteinte, distincte du cadre noir */
   border: 0.113em solid var(--noir);
 }
 .monitor__dot {
