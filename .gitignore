@@ -13,3 +13,6 @@ desktop.ini
 .dev.vars
 node_modules/
 *.log
+
+# Échanges locaux (captures…)
+inbox/

@@ -6,3 +6,4 @@ node_modules
 .assetsignore
 wrangler.jsonc
 README.md
+inbox
