@@ -32,9 +32,8 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="site.webmanifest">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500&family=JetBrains+Mono:wght@400;500&family=Syne:wght@600;700;800&display=swap">
+  <!-- Police de l'intro, première affichée -->
+  <link rel="preload" href="fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
 
   <!-- Chargé de façon synchrone (fichier minuscule) : il doit afficher l'écran d'intro avant le premier rendu. -->
@@ -114,6 +113,20 @@
       <ul class="project-grid" role="list">
         <li>
           <article class="project-card">
+            <h3 class="project-card__title">
+              <a class="project-card__link" href="https://lab.s4cvl.dev/" target="_blank" rel="noopener">s4 corp</a>
+            </h3>
+            <p class="project-card__pitch">Mon équipe d'agents IA : ils cadrent, codent et relisent, je valide chaque étape. La démo, c'est un blog sur le homelab, construit par eux.</p>
+            <ul class="tags" aria-label="Stack">
+              <li class="tag">claude-code</li>
+              <li class="tag">agents-ia</li>
+              <li class="tag">astro</li>
+            </ul>
+            <span class="project-card__cta" aria-hidden="true">→ voir la démo</span>
+          </article>
+        </li>
+        <li>
+          <article class="project-card">
             <h3 class="project-card__title">cardscan</h3>
             <p class="project-card__pitch">Je scanne mes cartes Pokémon et je sais enfin ce que contient mon classeur. Hébergé chez moi, évidemment.</p>
             <ul class="tags" aria-label="Stack">
@@ -141,7 +154,7 @@
             <h3 class="project-card__title">
               <a class="project-card__link" href="https://www.roblox.com/users/11780875666/profile" target="_blank" rel="noopener">Dev Roblox amateur</a>
             </h3>
-            <p class="project-card__pitch">Je monte des jeux Roblox sur mon temps libre, pour le plaisir et pour apprendre : WikiBux_TCG, un jeu de cartes à collectionner, et Chronorift.</p>
+            <p class="project-card__pitch">Je monte des jeux Roblox sur mon temps libre, pour le plaisir et pour apprendre : WikiBux_TCG, un jeu de cartes à collectionner, et Chrono Rift.</p>
             <ul class="tags" aria-label="Stack">
               <li class="tag">luau</li>
               <li class="tag">roblox-studio</li>

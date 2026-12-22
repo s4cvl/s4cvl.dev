@@ -9,16 +9,20 @@ Site 100 % statique, sans build step : HTML + CSS + JS vanilla.
 .
 ├── index.html          # page unique (intro, barre du haut + plateformes, projets, footer)
 ├── css/style.css       # tous les styles, tokens de couleurs en tête de fichier
+├── fonts/              # polices auto-hébergées (woff2) et leurs licences OFL
 ├── js/main.js          # intro terminal, copie du pseudo Discord, année du footer
 ├── favicon.svg
 ├── og-image.png        # image Open Graph / Twitter Card (1200×630)
 ├── site.webmanifest
+├── _headers            # en-têtes de sécurité et cache des polices
+├── wrangler.jsonc      # config du Worker Cloudflare
+├── .assetsignore       # fichiers du repo à ne pas publier
 ├── README.md
 └── .gitignore
 ```
 
-Seule dépendance externe : Google Fonts (Syne, DM Sans, JetBrains Mono). Sans réseau, les
-polices de repli système prennent le relais.
+Aucune dépendance externe. Les polices (Syne, DM Sans, JetBrains Mono) sont auto-hébergées dans
+`fonts/`, en version variable et en sous-ensemble latin.
 
 ## Développement local
 
@@ -47,20 +51,22 @@ Copier un bloc `<li><article class="project-card">…</article></li>` dans `.pro
 - **Projet privé** : titre en texte simple, terminer par le badge `.project-card__private`
   (« repo privé »). La carte n'est pas cliquable et ne réagit pas au survol.
 
-## Déploiement sur Cloudflare Pages
+## En-têtes de sécurité
 
-1. Pousser le repo sur GitHub.
-2. Dashboard Cloudflare → **Workers & Pages** → **Create** → **Pages** → **Connect to Git**,
-   choisir le repo.
-3. Paramètres de build :
-   | Paramètre | Valeur |
-   |---|---|
-   | Framework preset | **None** |
-   | Build command | *(vide)* |
-   | Build output directory | `/` |
-   | Root directory | *(vide)* |
-4. **Save and Deploy**. Chaque push sur `main` redéploie, chaque autre branche obtient une URL de
-   preview.
-5. Domaine : dans le projet Pages → **Custom domains** → ajouter `s4cvl.dev` (la zone étant chez
-   Cloudflare, l'enregistrement DNS est créé automatiquement). Ajouter aussi `www.s4cvl.dev`
-   puis une redirection vers l'apex si besoin.
+Définis dans `_headers`, appliqués par Cloudflare. La CSP n'autorise que les fichiers du site : pas de
+`<script>` ni de `style="…"` inline, pas de ressource externe. Toute exception s'ajoute dans ce fichier.
+
+Ouvrir `index.html` directement ne teste pas ces en-têtes. Pour les vérifier :
+
+```
+npx wrangler dev
+```
+
+## Déploiement
+
+Le site est un **Worker Cloudflare avec assets statiques** (`s4cvl-dev`), configuré dans
+`wrangler.jsonc`. Le dossier publié est la racine du repo, moins ce que liste `.assetsignore` :
+y ajouter tout nouveau fichier interne.
+
+- Déploiement automatique : dashboard Cloudflare → Worker `s4cvl-dev` → **Settings** → **Builds**.
+- Déploiement manuel : `npx wrangler deploy`.
