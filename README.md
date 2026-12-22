@@ -7,10 +7,10 @@ Site 100 % statique, sans build step : HTML + CSS + JS vanilla.
 
 ```
 .
-├── index.html          # page unique (intro, barre du haut + plateformes, projets, footer)
-├── css/style.css       # tous les styles, tokens de couleurs en tête de fichier
-├── fonts/              # polices auto-hébergées (woff2) et leurs licences OFL
-├── js/main.js          # intro terminal, copie du pseudo Discord, année du footer
+├── index.html          # page unique (intro, en-tête + plateformes, projets, footer)
+├── css/style.css       # tous les styles, couleurs en tête de fichier (`--fond` = le vert)
+├── fonts/              # police auto-hébergée (woff2) et sa licence OFL
+├── js/main.js          # intro câble réseau, copie du pseudo Discord, année du footer
 ├── favicon.svg
 ├── og-image.png        # image Open Graph / Twitter Card (1200×630)
 ├── site.webmanifest
@@ -21,35 +21,41 @@ Site 100 % statique, sans build step : HTML + CSS + JS vanilla.
 └── .gitignore
 ```
 
-Aucune dépendance externe. Les polices (Syne, DM Sans, JetBrains Mono) sont auto-hébergées dans
-`fonts/`, en version variable et en sous-ensemble latin.
+Aucune dépendance externe. La police (DM Sans) est auto-hébergée dans `fonts/`, en version
+variable et en sous-ensemble latin.
 
 ## Développement local
 
 Ouvrir `index.html` directement dans un navigateur, rien d'autre à faire.
 
-## Intro terminal
+## Style
 
-Une fenêtre de terminal centrée (~2/3 de l'écran) tape `ping s4cvl.dev`, affiche la réponse jusqu'au
-« pong. Bienvenue chez moi. », puis disparaît en fondu sur le site.
+Trois couleurs : vert, noir, blanc (plus un rouge, réservé aux voyants « offline » de l'intro). Le vert est celui du voyant d'un port réseau actif.
+Règle des cartes : **blanc avec ombre dure = cliquable**, **vert clair à plat = non cliquable**.
+
+## Intro
+
+Un écran affiche « offline », un câble réseau se branche sur le routeur, le voyant passe du rouge au vert,
+l'écran affiche l'étiquette « s4cvl », qui va se coller à la place du logo.
 `js/main.js` est chargé de façon synchrone dans le `<head>` pour poser la classe `.intro` avant le
 premier rendu. L'intro :
 
-- dure ~6 s, fondu compris, dont ~2 s de pause sur l'écran final (délais réglables en tête de la section intro de `main.js`) ;
+- dure ~3,1 s (délais réglables en tête de la section intro de `main.js` ; la durée du câble est aussi dans `style.css`) ;
 - se passe au clic, à la molette, au toucher ou au clavier ;
 - n'est pas jouée si l'URL contient une ancre ;
-- avec `prefers-reduced-motion: reduce`, est jouée sans fondu de sortie ni curseur clignotant ;
-- disparaît de force au bout de 8 s si quelque chose se passe mal ;
+- avec `prefers-reduced-motion: reduce`, montre les mêmes étapes sans déplacement ;
+- disparaît de force au bout de 5 s si quelque chose se passe mal ;
 - sans JS, l'écran d'intro n'existe pas : le site s'affiche directement.
 
 ## Ajouter un projet
 
-Copier un bloc `<li><article class="project-card">…</article></li>` dans `.project-grid`.
+Copier un bloc `<li><article class="card">…</article></li>` dans `.cards`.
 
-- **Projet public** : mettre le titre dans un `<a class="project-card__link">` (toute la carte devient
-  cliquable) et terminer par `<span class="project-card__cta">→ …</span>` (voir la carte Roblox).
-- **Projet privé** : titre en texte simple, terminer par le badge `.project-card__private`
-  (« repo privé »). La carte n'est pas cliquable et ne réagit pas au survol.
+- **Projet avec un lien** : ajouter `card--link` à la carte, mettre le titre dans un `<a class="card__link">`
+  (toute la carte devient cliquable) et l'action dans `.card__foot` (voir la carte Roblox).
+- **Projet privé** : titre en texte simple, « Repo privé » dans `.card__foot`.
+- **Projet principal** : `class="cards__wide"` sur le `<li>` (double largeur). Sur grand écran la grille
+  a 4 colonnes : garder un total de cases multiple de 4.
 
 ## En-têtes de sécurité
 

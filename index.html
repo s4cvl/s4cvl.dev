@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>s4cvl — hub</title>
   <meta name="description" content="Le hub de s4cvl : alternant sysadmin, homelab self-hosted, et les projets que je bricole à côté.">
-  <meta name="theme-color" content="#1E1E1E">
-  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#1FC46B">
+  <meta name="color-scheme" content="light">
   <link rel="canonical" href="https://s4cvl.dev/">
 
   <!-- Open Graph -->
@@ -19,21 +19,21 @@
   <meta property="og:image" content="https://s4cvl.dev/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Terminal sombre affichant la commande ping s4cvl.dev">
+  <meta property="og:image:alt" content="Un écran affichant s4cvl, relié à un routeur, sur fond vert">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="s4cvl — ping s4cvl.dev">
+  <meta name="twitter:title" content="s4cvl — hub">
   <meta name="twitter:description" content="Le hub de s4cvl : alternant sysadmin, homelab self-hosted, et les projets que je bricole à côté.">
   <meta name="twitter:image" content="https://s4cvl.dev/og-image.png">
-  <meta name="twitter:image:alt" content="Terminal sombre affichant la commande ping s4cvl.dev">
+  <meta name="twitter:image:alt" content="Un écran affichant s4cvl, relié à un routeur, sur fond vert">
   <meta name="twitter:url" content="https://s4cvl.dev/">
 
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="site.webmanifest">
 
-  <!-- Police de l'intro, première affichée -->
-  <link rel="preload" href="fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- Police unique, utilisée dès l'intro -->
+  <link rel="preload" href="fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
 
   <!-- Chargé de façon synchrone (fichier minuscule) : il doit afficher l'écran d'intro avant le premier rendu. -->
@@ -41,162 +41,111 @@
 </head>
 <body>
 
-  <!-- ========== Intro plein écran (affichée uniquement par main.js) ========== -->
+  <!-- ========== Intro : offline, on branche le câble, le site s'allume (affichée uniquement par main.js) ========== -->
   <div class="intro-screen" aria-hidden="true" data-intro>
-    <div class="intro-term">
-      <div class="intro-term__bar">
-        <span class="intro-term__dot"></span>
-        <span class="intro-term__dot"></span>
-        <span class="intro-term__dot"></span>
-        <span class="intro-term__name">s4cvl.dev</span>
-      </div>
-      <div class="intro-term__body">
-        <p class="t-line"><span class="t-prompt">$</span> <span class="t-cmd" data-cmd>ping s4cvl.dev</span><span class="t-cursor"></span></p>
-        <p class="t-line t-out">PING s4cvl.dev: 56 data bytes</p>
-        <p class="t-line t-out">64 bytes from s4cvl.dev: icmp_seq=1</p>
-        <p class="t-line t-out t-muted">--- 1 packet transmitted, 1 received ---</p>
-        <p class="t-line t-out t-accent">pong. Bienvenue chez moi.</p>
-      </div>
+    <div class="monitor">
+      <div class="rack"><span></span><span></span><span></span></div>
+      <div class="monitor__body"><span class="monitor__offline"><span class="monitor__dot"></span>offline</span></div>
+      <span class="label" data-intro-label>s4cvl</span>
     </div>
-    <p class="intro-screen__hint">clic, scroll ou touche pour passer</p>
+    <div class="router">
+      <div class="router__body"><span class="router__led"></span><span class="router__port"></span></div>
+      <div class="cable"><span class="cable__plug"></span></div>
+    </div>
+    <p class="intro-skip">Clic, scroll ou touche pour passer</p>
   </div>
 
   <a class="skip-link" href="#projets">Aller aux projets</a>
 
-  <!-- ========== Barre du haut : pseudo, bio, plateformes ========== -->
-  <header class="topbar">
-    <div class="topbar__inner">
-      <div class="topbar__id">
-        <h1 class="topbar__name">s4cvl</h1>
-        <p class="topbar__bio">Alternant sysadmin &amp; admin réseau. J'auto-héberge à peu près tout ce qui peut l'être.</p>
+  <div class="wrap">
+    <header>
+      <div class="head">
+        <h1 class="brand label" data-brand>s4cvl</h1>
+        <nav class="head__nav" aria-label="Contact et plateformes">
+          <a class="btn btn--text" href="mailto:contact@s4cvl.dev">contact@s4cvl.dev</a>
+          <ul class="platforms" role="list">
+          <li><a class="btn" href="https://github.com/s4cvl" aria-label="GitHub (s4cvl)" title="GitHub" rel="me noopener" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a></li>
+          <li><a class="btn" href="https://steamcommunity.com/id/s4cvl/" aria-label="Steam (s4cvl)" title="Steam" rel="me noopener" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658a3.387 3.387 0 0 1 1.912-.59c.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.605 0 11.979 0zM7.54 18.21l-1.473-.61c.262.543.714.999 1.314 1.25 1.297.539 2.793-.076 3.332-1.375.263-.63.264-1.319.005-1.949s-.75-1.121-1.377-1.383c-.624-.26-1.29-.249-1.878-.03l1.523.63c.956.4 1.409 1.5 1.009 2.455-.397.957-1.497 1.41-2.454 1.012zm11.415-9.303c0-1.662-1.353-3.015-3.015-3.015-1.665 0-3.015 1.353-3.015 3.015 0 1.665 1.35 3.015 3.015 3.015 1.663 0 3.015-1.35 3.015-3.015zm-5.273-.005c0-1.252 1.013-2.266 2.265-2.266 1.249 0 2.266 1.014 2.266 2.266 0 1.251-1.017 2.265-2.266 2.265-1.253 0-2.265-1.014-2.265-2.265z"/></svg></a></li>
+          <!-- Discord n'a pas d'URL de profil publique par pseudo : le bouton copie le pseudo. -->
+          <li><button class="btn" type="button" data-copy="s4cvl" aria-label="Discord : copier le pseudo s4cvl" title="Discord : copier le pseudo"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.028C.533 9.046-.32 13.58.099 18.058a.082.082 0 0 0 .031.056 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg></button></li>
+          <li><a class="btn" href="https://tryhackme.com/p/s4cvl" aria-label="TryHackMe (s4cvl)" title="TryHackMe" rel="me noopener" target="_blank"><svg class="is-stroke" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 21V3.5M5 4h11l-2.5 4L16 12H5"/></svg></a></li>
+          </ul>
+        </nav>
       </div>
+      <p class="bio">Alternant sysadmin &amp; admin réseau. <span class="nowrap">J'auto-héberge</span> à peu près tout ce qui peut l'être.</p>
+    </header>
 
-      <nav class="topbar__nav" aria-label="Contact et plateformes">
-        <a class="contact" href="mailto:contact@s4cvl.dev" aria-label="Écrire à contact@s4cvl.dev">
-          <svg class="contact__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-          <span class="contact__label">contact@s4cvl.dev</span>
-        </a>
-        <ul class="platforms" role="list">
-          <li>
-            <a class="platform" href="https://github.com/s4cvl" aria-label="GitHub (s4cvl)" title="GitHub" rel="me noopener" target="_blank">
-              <svg class="platform__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
-            </a>
-          </li>
-          <li>
-            <a class="platform" href="https://steamcommunity.com/id/s4cvl/" aria-label="Steam (s4cvl)" title="Steam" rel="me noopener" target="_blank">
-              <svg class="platform__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658a3.387 3.387 0 0 1 1.912-.59c.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.605 0 11.979 0zM7.54 18.21l-1.473-.61c.262.543.714.999 1.314 1.25 1.297.539 2.793-.076 3.332-1.375.263-.63.264-1.319.005-1.949s-.75-1.121-1.377-1.383c-.624-.26-1.29-.249-1.878-.03l1.523.63c.956.4 1.409 1.5 1.009 2.455-.397.957-1.497 1.41-2.454 1.012zm11.415-9.303c0-1.662-1.353-3.015-3.015-3.015-1.665 0-3.015 1.353-3.015 3.015 0 1.665 1.35 3.015 3.015 3.015 1.663 0 3.015-1.35 3.015-3.015zm-5.273-.005c0-1.252 1.013-2.266 2.265-2.266 1.249 0 2.266 1.014 2.266 2.266 0 1.251-1.017 2.265-2.266 2.265-1.253 0-2.265-1.014-2.265-2.265z"/></svg>
-            </a>
-          </li>
-          <li>
-            <!-- Discord n'a pas d'URL de profil publique par pseudo : le bouton copie le pseudo. -->
-            <button class="platform" type="button" data-copy="s4cvl" aria-label="Discord : copier le pseudo s4cvl" title="Discord : copier le pseudo">
-              <svg class="platform__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.028C.533 9.046-.32 13.58.099 18.058a.082.082 0 0 0 .031.056 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
-            </button>
-          </li>
-          <li>
-            <a class="platform" href="https://tryhackme.com/p/s4cvl" aria-label="TryHackMe (s4cvl)" title="TryHackMe" rel="me noopener" target="_blank">
-              <svg class="platform__icon platform__icon--stroke" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 21V3.5M5 4h11l-2.5 4L16 12H5"/></svg>
-            </a>
-          </li>
-        </ul>
-      </nav>
-    </div>
-  </header>
-
-  <main class="container">
-
-    <!-- ========== Projets ========== -->
-    <section class="section" id="projets" aria-labelledby="projets-title">
-      <p class="section__prompt" aria-hidden="true"><span class="prompt__user">s4cvl@dev</span>:<span class="prompt__path">~</span>$ ls projets/</p>
-      <h2 class="section__title" id="projets-title">Projets</h2>
-
-      <ul class="project-grid" role="list">
-        <li>
-          <article class="project-card">
-            <h3 class="project-card__title">
-              <a class="project-card__link" href="https://lab.s4cvl.dev/" target="_blank" rel="noopener">s4 corp</a>
-            </h3>
-            <p class="project-card__pitch">Mon équipe d'agents IA : ils cadrent, codent et relisent, je valide chaque étape. La démo, c'est un blog sur le homelab, construit par eux.</p>
-            <ul class="tags" aria-label="Stack">
-              <li class="tag">claude-code</li>
-              <li class="tag">agents-ia</li>
-              <li class="tag">astro</li>
-            </ul>
-            <span class="project-card__cta" aria-hidden="true">→ voir la démo</span>
+    <main id="projets">
+      <h2 class="section-title">Projets</h2>
+      <!-- .cards__wide : projet principal (double largeur). .card--link : carte cliquable, blanche et en relief. Les deux sont indépendants. -->
+      <ul class="cards" role="list">
+        <li class="cards__wide">
+          <article class="card card--link">
+            <div class="card__body">
+              <h3 class="card__title"><a class="card__link" href="https://lab.s4cvl.dev/" target="_blank" rel="noopener">s4 corp</a></h3>
+              <p class="card__pitch">Mon équipe d'agents IA : ils cadrent, codent et relisent, je valide chaque étape. La démo, c'est un blog sur le homelab, construit par eux.</p>
+              <p class="card__stack">Claude Code, agents IA, Astro</p>
+            </div>
+            <p class="card__foot" aria-hidden="true">Voir la démo</p>
           </article>
         </li>
         <li>
-          <article class="project-card">
-            <h3 class="project-card__title">cardscan</h3>
-            <p class="project-card__pitch">Je scanne mes cartes Pokémon et je sais enfin ce que contient mon classeur. Hébergé chez moi, évidemment.</p>
-            <ul class="tags" aria-label="Stack">
-              <li class="tag">python</li>
-              <li class="tag">ocr</li>
-              <li class="tag">docker</li>
-            </ul>
-            <span class="project-card__private"><svg class="project-card__lock" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>repo privé</span>
+          <article class="card">
+            <div class="card__body">
+              <h3 class="card__title">cardscan</h3>
+              <p class="card__pitch">Je scanne mes cartes Pokémon et je sais enfin ce que contient mon classeur. Hébergé chez moi, évidemment.</p>
+              <p class="card__stack">Python, OCR, Docker</p>
+            </div>
+            <p class="card__foot"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 11h14v10H5zM8 11V8a4 4 0 0 1 8 0v3"/></svg>Repo privé</p>
           </article>
         </li>
         <li>
-          <article class="project-card">
-            <h3 class="project-card__title">respawn.radio</h3>
-            <p class="project-card__pitch">Quelqu'un colle un lien de réseau social dans le salon, mon bot télécharge la vidéo et la reposte direct. Plus personne ne quitte Discord.</p>
-            <ul class="tags" aria-label="Stack">
-              <li class="tag">python</li>
-              <li class="tag">discord.py</li>
-              <li class="tag">yt-dlp</li>
-            </ul>
-            <span class="project-card__private"><svg class="project-card__lock" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>repo privé</span>
+          <article class="card">
+            <div class="card__body">
+              <h3 class="card__title">respawn.radio</h3>
+              <p class="card__pitch">Quelqu'un colle un lien de réseau social dans le salon, mon bot télécharge la vidéo et la reposte direct. Plus personne ne quitte Discord.</p>
+              <p class="card__stack">Python, discord.py, yt-dlp</p>
+            </div>
+            <p class="card__foot"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 11h14v10H5zM8 11V8a4 4 0 0 1 8 0v3"/></svg>Repo privé</p>
           </article>
         </li>
         <li>
-          <article class="project-card">
-            <h3 class="project-card__title">
-              <a class="project-card__link" href="https://www.roblox.com/users/11780875666/profile" target="_blank" rel="noopener">Dev Roblox amateur</a>
-            </h3>
-            <p class="project-card__pitch">Je monte des jeux Roblox sur mon temps libre, pour le plaisir et pour apprendre : WikiBux_TCG, un jeu de cartes à collectionner, et Chrono Rift.</p>
-            <ul class="tags" aria-label="Stack">
-              <li class="tag">luau</li>
-              <li class="tag">roblox-studio</li>
-            </ul>
-            <span class="project-card__cta" aria-hidden="true">→ mon profil Roblox</span>
+          <article class="card">
+            <div class="card__body">
+              <h3 class="card__title">Snap Camera server</h3>
+              <p class="card__pitch">Snap a fermé Snap Camera, j'ai refusé de lâcher mes filtres. J'ai réimplémenté le service et je l'héberge moi-même.</p>
+              <p class="card__stack">Node.js, reverse engineering, Docker</p>
+            </div>
+            <p class="card__foot"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 11h14v10H5zM8 11V8a4 4 0 0 1 8 0v3"/></svg>Repo privé</p>
           </article>
         </li>
         <li>
-          <article class="project-card">
-            <h3 class="project-card__title">Snap Camera server</h3>
-            <p class="project-card__pitch">Snap a fermé Snap Camera, j'ai refusé de lâcher mes filtres. J'ai réimplémenté le service et je l'héberge moi-même.</p>
-            <ul class="tags" aria-label="Stack">
-              <li class="tag">node.js</li>
-              <li class="tag">reverse-engineering</li>
-              <li class="tag">docker</li>
-            </ul>
-            <span class="project-card__private"><svg class="project-card__lock" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>repo privé</span>
+          <article class="card card--link">
+            <div class="card__body">
+              <h3 class="card__title"><a class="card__link" href="https://www.roblox.com/users/11780875666/profile" target="_blank" rel="noopener">Dev Roblox amateur</a></h3>
+              <p class="card__pitch">Je monte des jeux Roblox sur mon temps libre, pour le plaisir et pour apprendre : WikiBux_TCG, un jeu de cartes à collectionner, et Chrono Rift.</p>
+              <p class="card__stack">Luau, Roblox Studio</p>
+            </div>
+            <p class="card__foot" aria-hidden="true">Voir mon profil Roblox</p>
           </article>
         </li>
-        <li>
-          <article class="project-card">
-            <h3 class="project-card__title">homelab</h3>
-            <p class="project-card__pitch">Mon serveur perso. Un reverse proxy derrière un tunnel, des conteneurs, et la conviction que tout peut s'auto-héberger.</p>
-            <ul class="tags" aria-label="Stack">
-              <li class="tag">linux</li>
-              <li class="tag">docker</li>
-              <li class="tag">reverse-proxy</li>
-            </ul>
-            <span class="project-card__private"><svg class="project-card__lock" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>repo privé</span>
+        <li class="cards__wide">
+          <article class="card">
+            <div class="card__body">
+              <h3 class="card__title">homelab</h3>
+              <p class="card__pitch">Mon serveur perso. Un reverse proxy derrière un tunnel, des conteneurs, et la conviction que tout peut s'auto-héberger.</p>
+              <p class="card__stack">Linux, Docker, reverse proxy</p>
+            </div>
+            <p class="card__foot"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 11h14v10H5zM8 11V8a4 4 0 0 1 8 0v3"/></svg>Repo privé</p>
           </article>
         </li>
       </ul>
-    </section>
+    </main>
 
-  </main>
-
-  <!-- ========== Footer ========== -->
-  <footer class="footer">
-    <div class="footer__inner">
-      <p class="footer__meta">© <span data-year>2026</span> s4cvl</p>
-    </div>
-  </footer>
+    <footer class="foot">
+      <p>© <span data-year>2026</span> s4cvl</p>
+    </footer>
+  </div>
 
   <p class="toast" role="status" aria-live="polite" data-copy-status></p>
 </body>

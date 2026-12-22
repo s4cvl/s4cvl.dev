@@ -1,17 +1,9 @@
 /* ==========================================================================
-   s4cvl.dev
+   s4cvl.dev — « étiquette de baie »
+   Trois couleurs, plus le rouge de l'intro. Blanc + ombre dure = cliquable ; vert clair à plat = non cliquable.
    ========================================================================== */
 
-/* ---------- Polices (variables, auto-hébergées, sous-ensemble latin) ---------- */
-@font-face {
-  font-family: "Syne";
-  font-style: normal;
-  font-weight: 400 800;
-  font-display: swap;
-  src: url("../fonts/syne.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
-    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
+/* ---------- Police (variable, auto-hébergée, sous-ensemble latin) ---------- */
 @font-face {
   font-family: "DM Sans";
   font-style: normal;
@@ -21,62 +13,47 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
     U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
-@font-face {
-  font-family: "JetBrains Mono";
-  font-style: normal;
-  font-weight: 100 800;
-  font-display: swap;
-  src: url("../fonts/jetbrains-mono.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
-    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
 
 /* ---------- Tokens ---------- */
 :root {
-  --bg: #1E1E1E;
-  --surface: #2A2A2A;
-  --code: #141414;
-  --accent: #FF6B00;
-  --accent-soft: rgba(255, 107, 0, 0.35);
+  --fond: #1FC46B;       /* vert « port actif » : la seule valeur à changer pour tester une autre couleur */
+  --plat: color-mix(in srgb, var(--fond) 45%, #fff); /* cartes non cliquables */
+  --blanc: #FFFFFF;
+  --noir: #000000;
+  --rouge: #FF2D2D;      /* « offline », dans l'intro seulement */
 
-  --text: #EDEDED;        /* 12.3:1 sur --surface */
-  --text-muted: #A8A8A8;  /* 5.9:1 sur --surface */
-  --border: #3A3A3A;
-
-  --font-display: "Syne", system-ui, sans-serif;
-  --font-body: "DM Sans", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
-
-  --radius: 10px;
-  --radius-sm: 6px;
-  --gutter: 16px;
-  --max: 1040px;
+  --trait: 3px;
+  --relief: 6px;
+  --gutter: clamp(16px, 4vw, 40px);
+  --max: 1200px;
 }
 
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 
+html { background: var(--fond); }
+
 body {
   margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font-family: var(--font-body);
-  font-size: 1rem;
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
+  color: var(--noir);
+  font-family: "DM Sans", system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.5;
 }
 
-a { color: var(--accent); }
+a { color: inherit; }
+.nowrap { white-space: nowrap; }
+ul { list-style: none; margin: 0; padding: 0; }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
+  outline: var(--trait) solid var(--noir);
+  outline-offset: 4px;
 }
 
-.container {
-  max-width: var(--max);
+.wrap {
+  max-width: calc(var(--max) + 2 * var(--gutter));
   margin: 0 auto;
-  padding: 28px var(--gutter) 40px;
+  padding: 0 var(--gutter);
 }
 
 .skip-link {
@@ -84,439 +61,462 @@ a { color: var(--accent); }
   top: 8px;
   left: 8px;
   z-index: 10;
-  padding: 8px 12px;
-  font-family: var(--font-mono);
-  font-size: 0.875rem;
-  color: var(--code);
-  background: var(--accent);
-  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  font-weight: 700;
+  color: var(--blanc);
+  background: var(--noir);
   transform: translateY(-200%);
 }
 .skip-link:focus { transform: none; }
 
-/* Liste à tirets orange, réutilisable */
-.dash-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-.dash-list li {
-  position: relative;
-  padding-left: 1.25em;
-}
-.dash-list li::before {
-  content: "–";
-  position: absolute;
-  left: 0;
-  color: var(--accent);
-}
-
-/* ---------- Intro plein écran ---------- */
-.intro-screen {
-  display: none;
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  align-items: center;
-  justify-content: center;
-  padding: var(--gutter);
-  background: var(--bg);
-  transition: opacity 500ms ease;
-}
-.intro .intro-screen { display: flex; }
-.intro .intro-screen.is-leaving { opacity: 0; }
-.intro body { overflow: hidden; }
-
-/* Fenêtre de terminal centrée, ~2/3 de l'écran */
-.intro-term {
-  display: flex;
-  flex-direction: column;
-  width: 66.667vw;
-  height: 66.667vh;
-  min-height: 280px;
-  background: var(--code);
-  border: 1px solid var(--border);
-  border-left: 3px solid var(--accent);
-  border-radius: var(--radius);
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
-  font-family: var(--font-mono);
-  font-size: clamp(0.75rem, 1.5vw, 1.375rem);
-  line-height: 1.7;
-  overflow: hidden;
-}
-@media (max-width: 640px) {
-  .intro-term { width: 100%; }
-}
-
-.intro-term__bar {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 12px 16px;
-  border-bottom: 1px solid var(--border);
-  font-size: 0.75rem;
-  color: var(--text-muted);
-}
-.intro-term__dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--border);
-}
-.intro-term__name { margin-left: 8px; }
-
-.intro-term__body { padding: clamp(16px, 3vw, 32px); }
-
-.intro-screen__hint {
-  position: absolute;
-  right: var(--gutter);
-  bottom: 16px;
-  margin: 0;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: var(--text-muted);
-}
-
-.t-line {
-  margin: 0;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-.t-prompt,
-.t-accent { color: var(--accent); }
-.t-muted { color: var(--text-muted); }
-
-.t-cursor {
+/* ---------- L'étiquette (logo et intro : même objet, seule la taille change) ---------- */
+.label {
   display: inline-block;
-  width: 0.6em;
-  height: 1.15em;
-  margin-left: 0.15em;
-  vertical-align: text-bottom;
-  background: var(--accent);
-  animation: blink 1s steps(1) infinite;
-}
-@keyframes blink {
-  50% { opacity: 0; }
-}
-
-.intro .t-cmd:not(.is-typing),
-.intro .t-out:not(.is-shown) { display: none; }
-
-/* ---------- Barre du haut ---------- */
-.topbar {
-  border-bottom: 1px solid var(--border);
+  padding: 0.06em 0.26em 0.14em;
+  font-weight: 1000;
+  line-height: 1;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+  color: var(--noir);
+  background: var(--blanc);
+  border: 0.045em solid var(--noir);
 }
 
-.topbar__inner {
+/* ---------- En-tête ---------- */
+.head {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px 24px;
-  max-width: var(--max);
-  margin: 0 auto;
-  padding: 14px var(--gutter);
+  gap: 24px;
+  padding-top: 32px;
 }
 
-.topbar__id {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
-}
-
-.topbar__name {
+.brand {
   margin: 0;
-  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 8vw, 5.5rem);
+  transform: rotate(-2deg); /* collée à la main */
+}
+
+.head__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.platforms { display: flex; gap: 14px; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-width: 48px;
+  height: 48px;
+  padding: 0;
+  font: inherit;
+  font-weight: 700;
+  color: var(--noir);
+  text-decoration: none;
+  background: var(--blanc);
+  border: var(--trait) solid var(--noir);
+  cursor: pointer;
+}
+.btn--text { padding: 0 16px; }
+
+.btn svg {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  fill: currentColor;
+}
+.btn svg.is-stroke {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+}
+
+/* Relief : l'élément s'enfonce dans son ombre */
+.btn,
+.card--link {
+  box-shadow: var(--relief) var(--relief) 0 var(--noir);
+  transition: transform 90ms linear, box-shadow 90ms linear;
+}
+.btn { --relief: 4px; }
+.btn:hover,
+.card--link:hover {
+  transform: translate(calc(var(--relief) / 2), calc(var(--relief) / 2));
+  box-shadow: calc(var(--relief) / 2) calc(var(--relief) / 2) 0 var(--noir);
+}
+.btn:active,
+.card--link:active {
+  transform: translate(var(--relief), var(--relief));
+  box-shadow: 0 0 0 var(--noir);
+}
+
+/* ---------- Présentation ---------- */
+.bio {
+  max-width: 24ch;
+  margin: clamp(36px, 6vw, 64px) 0 clamp(48px, 8vw, 88px);
+  font-size: clamp(2rem, 5vw, 3.75rem);
   font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+/* ---------- Projets ---------- */
+.section-title {
+  margin: 0 0 20px;
   font-size: 1.75rem;
+  font-weight: 900;
   line-height: 1.1;
   letter-spacing: -0.02em;
 }
 
-.topbar__bio {
-  margin: 0;
-  font-size: 0.875rem;
-  line-height: 1.4;
-  color: var(--text-muted);
-}
-
-.topbar__nav {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-}
-
-/* ---------- Contact ---------- */
-.contact {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  height: 44px;
-  padding: 0 14px;
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  color: var(--text);
-  text-decoration: none;
-  background: var(--surface);
-  border: 1px solid var(--accent);
-  border-radius: var(--radius-sm);
-  transition: background-color 150ms ease, color 150ms ease;
-}
-.contact:hover {
-  color: var(--code);          /* 6.5:1 sur --accent */
-  background: var(--accent);
-}
-
-.contact__icon {
-  width: 18px;
-  height: 18px;
-  flex-shrink: 0;
-  fill: none;
-  stroke: var(--accent);
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.contact:hover .contact__icon { stroke: currentColor; }
-
-/* Sur petit écran, l'adresse se réduit à l'icône (l'aria-label garde l'adresse) */
-@media (max-width: 479px) {
-  .contact {
-    width: 44px;
-    padding: 0;
-    justify-content: center;
-  }
-  .contact__label { display: none; }
-}
-
-/* ---------- Plateformes (icônes) ---------- */
-.platforms {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  gap: 6px;
-}
-
-.platform {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  font: inherit;
-  color: var(--text);
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  cursor: pointer;
-  transition: border-color 150ms ease, color 150ms ease;
-}
-.platform:hover {
-  color: var(--accent);
-  border-color: var(--accent);
-}
-
-.platform__icon {
-  width: 20px;
-  height: 20px;
-  fill: currentColor;
-}
-.platform__icon--stroke {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.copy-buffer {
-  position: fixed;
-  top: 0;
-  left: -9999px;
-  opacity: 0;
-}
-
-.toast {
-  position: fixed;
-  left: 50%;
-  bottom: 20px;
-  z-index: 50;
-  margin: 0;
-  padding: 8px 14px;
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  color: var(--text);
-  background: var(--code);
-  border-left: 3px solid var(--accent);
-  border-radius: var(--radius-sm);
-  transform: translateX(-50%);
-}
-.toast:empty { display: none; }
-
-/* ---------- Sections ---------- */
-.section__prompt {
-  margin: 0 0 2px;
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  color: var(--text-muted);
-}
-.prompt__user { color: var(--accent); }
-.prompt__path { color: var(--text); }
-
-.section__title {
-  margin: 0 0 18px;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: clamp(1.5rem, 4vw, 1.875rem);
-  letter-spacing: -0.01em;
-}
-
-/* ---------- Projets ---------- */
-.project-grid {
-  list-style: none;
-  margin: 0;
-  padding: 0;
+.cards {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 14px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 22px;
 }
 @media (min-width: 640px) {
-  .project-grid { grid-template-columns: repeat(2, 1fr); }
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cards__wide { grid-column: span 2; }
 }
-@media (min-width: 960px) {
-  .project-grid { grid-template-columns: repeat(3, 1fr); }
+@media (min-width: 1080px) {
+  .cards { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
-.project-card {
-  position: relative;          /* ancre du lien étiré */
+.card {
+  position: relative; /* ancre du lien étiré */
   display: flex;
   flex-direction: column;
-  gap: 10px;
   height: 100%;
-  padding: 18px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-left: 3px solid var(--accent);
-  border-radius: var(--radius);
-  transition: border-color 150ms ease, transform 150ms ease;
+  background: var(--plat);
+  border: var(--trait) solid var(--noir);
 }
-/* Seules les cartes avec un lien réagissent au survol */
-.project-card:has(.project-card__link):hover {
-  border-color: var(--accent-soft);
-  border-left-color: var(--accent);
-  transform: translateY(-2px);
+.card--link { background: var(--blanc); }
+
+.card__body {
+  flex: 1;
+  padding: 18px 18px 22px;
 }
-.project-card:has(.project-card__link:focus-visible) {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
+.card__title {
+  margin: 0 0 10px;
+  font-size: 1.5rem;
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  overflow-wrap: anywhere;
+}
+.cards__wide .card__title { font-size: clamp(2rem, 4vw, 2.75rem); }
+
+.card__pitch { margin: 0; max-width: 56ch; }
+
+.card__stack {
+  margin: 14px 0 0;
+  font-size: 0.9375rem;
+  font-weight: 700;
 }
 
-.project-card__title {
+/* Pied de carte : dit ce qu'on peut faire de la carte */
+.card__foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
   margin: 0;
-  font-family: var(--font-display);
+  padding: 8px 18px;
   font-weight: 700;
-  font-size: 1.25rem;
-  line-height: 1.2;
-  overflow-wrap: anywhere;
+  border-top: var(--trait) solid var(--noir);
+}
+.card--link .card__foot {
+  color: var(--blanc);
+  background: var(--noir);
+}
+.card__foot svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
 }
 
 /* Toute la carte est cliquable via un pseudo-élément sur le lien du titre */
-.project-card__link {
-  color: inherit;
-  text-decoration: none;
-}
-.project-card__link::after {
+.card__link { text-decoration: none; }
+.card__link::after {
   content: "";
   position: absolute;
   inset: 0;
-  border-radius: var(--radius);
 }
-.project-card__link:focus-visible { outline: none; } /* l'anneau est porté par la carte */
+.card__link:focus-visible { outline: none; }
+.card:has(.card__link:focus-visible) {
+  outline: var(--trait) solid var(--noir);
+  outline-offset: 10px;
+}
 
-.project-card__pitch {
+/* ---------- Pied de page ---------- */
+.foot { padding-top: 56px; padding-bottom: 32px; font-weight: 700; }
+.foot p { margin: 0; }
+
+/* ---------- Message « pseudo copié » ---------- */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 50;
   margin: 0;
-  font-size: 0.9375rem;
-  line-height: 1.55;
-  color: var(--text-muted);
+  padding: 12px 18px;
+  font-weight: 700;
+  color: var(--blanc);
+  background: var(--noir);
+  transform: translateX(-50%);
 }
+.toast:empty { display: none; }
+.copy-buffer { position: fixed; top: 0; left: -9999px; opacity: 0; }
 
-.project-card__cta {
-  margin-top: auto;
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  color: var(--accent);       /* 5.0:1 sur --surface */
-}
-.project-card__private {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin-top: auto;
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  color: var(--text-muted);
-}
-.project-card__lock {
-  width: 14px;
-  height: 14px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.project-card:hover .project-card__cta {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-/* ---------- Tags ---------- */
-.tags {
-  list-style: none;
-  margin: 0;
-  padding: 0;
+/* ==========================================================================
+   Intro : écran « offline », un câble se branche sur le routeur, le voyant s'allume,
+   l'écran affiche le logo, qui va se coller en haut de page.
+   Les classes is-* sont posées par main.js : is-plugged, is-linked, is-online, is-leaving.
+   ========================================================================== */
+.intro-screen { display: none; }
+.intro .intro-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
   display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 1.6em;
+  padding: 0 4em calc(50vh - 4.6em) 0; /* centrée en hauteur, décalée à gauche pour voir arriver le câble */
+  overflow: hidden;
+  --decor: color-mix(in srgb, var(--fond) 36%, #fff); /* baie et bureau, ton sur ton */
+  background: color-mix(in srgb, var(--fond) 16%, #fff); /* hors ligne : le vert est presque éteint */
+  font-size: min(4.1vw, 8vh); /* 1em = l'unité de toute la scène */
 }
-.tag {
-  padding: 2px 8px;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: var(--text);
-  background: var(--code);
-  border-radius: 4px;
+.intro .intro-screen.is-online {
+  --decor: color-mix(in srgb, var(--fond) 84%, #000);
+  background: var(--fond);
 }
-.tag::before {
-  content: "#";
-  color: var(--accent);
+.intro-screen::before { /* le bureau, sous le plan de travail */
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: calc(50vh - 4.6em);
+  background: var(--decor);
+}
+.intro .intro-screen.is-leaving {
+  background: transparent;
+  pointer-events: none;
+}
+.intro .brand { visibility: hidden; }
+
+.monitor, .router { position: relative; flex-shrink: 0; }
+
+/* Le plan de travail : un trait sur toute la largeur, sous chaque appareil */
+.monitor__body::after,
+.router__body::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: -100vw;
+  width: 300vw;
+  height: 0.14em;
+  background: var(--noir);
 }
 
-/* ---------- Footer ---------- */
-.footer {
-  border-top: 1px solid var(--border);
+/* --- Décor : une petite baie au mur, dont les voyants s'allument à la connexion --- */
+.rack {
+  position: absolute;
+  top: 0;
+  left: 12.6em; /* au-dessus du routeur */
+  display: grid;
+  gap: 0.22em;
+  width: 5.4em;
+  padding: 0.22em;
+  border: 0.2em solid var(--decor);
 }
-.footer__inner {
-  max-width: var(--max);
+.rack span {
+  height: 0.8em;
+  background: var(--decor);
+}
+.rack span::before {
+  content: "";
+  display: block;
+  width: 0.2em;
+  height: 0.2em;
+  transform: translate(0.3em, 0.3em);
+}
+.is-online .rack span::before {
+  background: var(--blanc);
+  box-shadow: 0.36em 0 var(--blanc), 0.72em 0 var(--blanc);
+}
+
+/* --- Écran --- */
+.monitor__body {
+  position: relative;
+  width: 11em;
+  height: 8.6em;
+}
+.monitor__offline {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 2.717em;           /* 7.2em de la scène */
+  gap: 0.2em;
+  font-size: 2.65em;
+  font-weight: 1000;
+  letter-spacing: 0.015em;
+  color: var(--blanc);
+  background: var(--noir);
+  border: 0.113em solid var(--noir);
+}
+.monitor__dot {
+  width: 0.36em;
+  height: 0.36em;
+  margin-top: 0.18em; /* centré sur les minuscules */
+  border-radius: 50%;
+  background: var(--rouge);
+  animation: alert 500ms steps(1) infinite;
+}
+@keyframes alert { 50% { opacity: 0.2; } }
+.is-online .monitor__dot { visibility: hidden; }
+.monitor__body::before { /* le pied */
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: calc(50% - 1.5em);
+  width: 3em;
+  height: 1.5em;
+  background: linear-gradient(var(--noir), var(--noir)) center / 1em 100% no-repeat,
+    linear-gradient(var(--noir), var(--noir)) bottom / 100% 0.35em no-repeat;
+}
+.is-online .monitor__offline {
+  color: transparent;
+  background: var(--fond);
+}
+.monitor .label { /* centrée sur la dalle ; transform reste libre pour l'envol */
+  position: absolute;
+  top: 0.62em;
+  left: 0;
+  right: 0;
+  width: fit-content;
   margin: 0 auto;
-  padding: 16px var(--gutter) 24px;
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  color: var(--text-muted);
+  font-size: 2.9em;
+  transform: rotate(-3deg);
+  visibility: hidden;
 }
-.footer p { margin: 0; }
-.footer a { text-underline-offset: 3px; }
+.is-online .label { visibility: visible; }
 
-/* ---------- Motion ---------- */
+/* --- Routeur --- */
+.router__body {
+  position: relative;
+  width: 5.4em;
+  height: 2.2em;
+  background: var(--noir);
+}
+.router__body::before { /* les deux antennes */
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  left: 0.5em;
+  right: 0.5em;
+  height: 2em;
+  border: solid var(--noir);
+  border-width: 0 0.3em;
+}
+.router__led {
+  position: absolute;
+  top: 0.7em;
+  left: 0.6em;
+  width: 0.8em;
+  height: 0.8em;
+  border: 0.12em solid var(--blanc);
+}
+.router__led::before {
+  content: "";
+  display: block;
+  height: 100%;
+  background: var(--rouge);
+  animation: alert 500ms steps(1) infinite;
+}
+.is-linked .router__led::before {
+  background: var(--fond);
+  animation: none;
+}
+.router__port { /* la prise, ouverte sur le côté droit */
+  position: absolute;
+  top: 0.55em;
+  right: 0;
+  width: 1.2em;
+  height: 1.1em;
+  border: 0.12em solid var(--blanc);
+  border-right: 0;
+}
+
+/* --- Câble : le connecteur blanc entre dans la prise, à droite du routeur --- */
+.cable {
+  position: absolute;
+  top: 0.55em;
+  left: 4.2em;
+  width: 120vw;
+  height: 1.1em;
+  background: linear-gradient(var(--noir), var(--noir)) 1em 50% / 100% 0.36em no-repeat;
+  transform: translateX(70vw);
+}
+.is-plugged .cable {
+  transform: none;
+  transition: transform 380ms cubic-bezier(0.55, 0, 0.9, 0.5);
+}
+.cable__plug {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 1.9em;
+  background: linear-gradient(90deg, var(--noir) 50%, transparent 50%) 0.12em 0 / 0.24em 0.42em repeat-x,
+    var(--blanc);
+  background-clip: content-box;
+  border: 0.12em solid var(--noir);
+}
+/* Le clic : le routeur encaisse */
+.is-linked .router { animation: click 140ms linear; }
+@keyframes click { 40% { transform: translateX(-0.22em); } }
+
+/* Sortie : le matériel tombe, l'étiquette s'envole */
+.is-leaving::before,
+.is-leaving .rack,
+.is-leaving .monitor__body,
+.is-leaving .router {
+  transform: translateY(110vh);
+  transition: transform 380ms cubic-bezier(0.6, 0, 0.9, 0.4);
+}
+
+.intro-skip {
+  position: absolute;
+  left: var(--gutter);
+  bottom: 24px;
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+}
+.is-leaving .intro-skip { display: none; }
+
+/* Écran en hauteur (téléphone) : l'écran au-dessus, le routeur sur une deuxième étagère */
+@media (max-aspect-ratio: 1/1) {
+  .intro .intro-screen {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3.4em;
+    padding: 0;
+    font-size: min(7.6vw, 5vh);
+  }
+  .intro-screen::before { display: none; }
+  .rack { top: auto; bottom: calc(100% + 1.2em); left: 2.8em; }
+}
+
+/* ---------- Mouvement réduit : mêmes étapes, mais rien ne se déplace ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .t-cursor { animation: none; }
-  .intro-screen,
-  .contact,
-  .platform,
-  .project-card { transition: none; }
-  .project-card:has(.project-card__link):hover { transform: none; }
+  .btn, .card--link, .is-plugged .cable { transition: none; }
+  .btn:hover, .card--link:hover { transform: none; }
+  .is-linked .router, .monitor__dot, .router__led::before { animation: none; }
 }
